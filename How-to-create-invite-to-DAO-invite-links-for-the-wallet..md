@@ -22,6 +22,8 @@ class InviteLinkData {
 }
 ```
 
+## DAO Web App
+
 ### Invite link specification
 
 The invite link is the same as the onboarding link which we already create, with the addition of a field called enroll_secret. 
@@ -45,4 +47,80 @@ ENROLL_SECRET = enroll secret created as below
 https://hypha.earth/invite?code=<INVITE_CODE>&chain=<CHAIN>&dao=<DAO_ID>&enroll_secret=<ENROLL_SECRET>&env=dev&apn=earth.hypha.wallet.hypha_wallet&isi=1659926348&ibi=earth.hypha.wallet.hyphaWallet
 ```
 
+### Creating the invite secret
+
+#### Process
+
+1. Create a random string, and hash it -> This is the secret S
+2. Hash the secret again - this is the hashed secret H
+3. Call a blockchain action to write the hashed secret H to chain
+4. Put the secret S into the enroll_secret parameter in the invite link
+
+#### Create the invite secret 
+
+```
+const ecc = require('eosjs-ecc')
+const sha256 = ecc.sha256
+var crypto = require('crypto');
+
+const generateSecret = async () => {
+    // Generate a random secret (32 bytes)
+    const secret = new Uint8Array(32);
+    crypto.getRandomValues(secret);
+  
+    // Convert the secret to a checksum256 string
+    const secretChecksum256 = await sha256(Buffer.from(secret));
+  
+    // Hash the secret using SHA256
+    // Note: sha256 needs to be called on a byte buffer so we take our secret and convert it
+    // back to a byte buffer, then hash that.
+    const hashedSecret = sha256(Buffer.from(secretChecksum256, 'hex'))
+  
+    // verify here: 
+    // https://emn178.github.io/online-tools/sha256.html - set input type to "hex"
+    console.log('Generated Secret:', secretChecksum256)
+    console.log('Hashed Secret:', hashedSecret)
+  
+    return {
+      secret: secretChecksum256,
+      hashedSecret
+    }
+  }
+  
+```
+
+#### Put the hash on chain (need to be enroller to call this)
+
+The smart contract action is defined as:
+      ACTION createinvite(const uint64_t dao_id, const name dao_name, const string dao_fullname, const name inviter, const checksum256 hashed_secret);
+
+Create the following action:
+
+<id> - dao ID, example 219987 for hypha
+<name> dao eos name, example "hypha" (name limitations apply, 12 characters etc)
+<dao_fullname> full name as string, e.g. "The Hypha DAO"
+<hash_of_secret> hash of the secret. 
+
+```
+                    {
+                        "account": "join.hypha",
+                        "name: "createinvite",
+                        "authorization: [{
+                            "actor": "...........1",
+                            "permission": "active",
+                        }],
+                        data: {
+                            "dao_id": <id>,
+                            "dao_name": "<name>",
+                            "dao_fullname": "<string>",
+                            "inviter: "...........1",
+                            "hashed_secret": "<hash_of_secret>"
+                        },
+                    },
+
+```
+
+Signing this transaction by an enroller will create the hashed secret on chain
+
+Later on the wallet can call redeem on the invite with the actual secret- the contract checks the hash, and consumes the invite.
 
