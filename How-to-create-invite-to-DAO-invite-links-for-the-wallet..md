@@ -91,6 +91,8 @@ const generateSecret = async () => {
 
 #### Put the hash on chain (need to be enroller to call this)
 
+Call action createinvite on the contract join.hypha (or joinxhypha11 on testnets)
+
 The smart contract action is defined as:
       ACTION createinvite(const uint64_t dao_id, const name dao_name, const string dao_fullname, const name inviter, const checksum256 hashed_secret);
 
