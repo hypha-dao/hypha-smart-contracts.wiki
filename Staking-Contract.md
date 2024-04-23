@@ -9,7 +9,9 @@ The staking contract is deployed to stake.hypha
 
 ## Tables
 **accounts**: account balances for stakers 
+
 **daoaccounts**: balances of DAOs - each dao is referenced by their short name, and total stake quantity
+
 **stakes**: a table that contains all stakes - id, from (the staker), to (the dao staked to), quantity.
 
 ## Usage
