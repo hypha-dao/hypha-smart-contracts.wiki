@@ -87,3 +87,9 @@ Or wait for it to start based on time
 EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js vote upvotetest2
 ```
 This votes with all 50 bots
+
+## Future development
+
+To build out and use these scripts in production or for more formalized testing, the code should be changed to always produce ESR codes to sign - this way private keys don't need to go into the .env file. 
+Also, many of these commands have many actions in sequence - these should be batched, maybe 10 at a time, and signed by ESR or QR code
+
