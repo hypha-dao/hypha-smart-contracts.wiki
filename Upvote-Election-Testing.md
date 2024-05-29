@@ -82,4 +82,8 @@ EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js  seed 1650
 Or wait for it to start based on time
 
 ## Vote
+
+```
 EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js vote upvotetest2
+```
+This votes with all 50 bots
