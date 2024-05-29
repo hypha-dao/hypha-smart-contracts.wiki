@@ -35,6 +35,22 @@ EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js onboard_accounts illum1nation
 
 ## Create an election
 
+```
+EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js  create_upvote_election <daoName> <ownerAccountName> <minutes>
+```
+
+Example
+```
+EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js  create_upvote_election upvotetest2 illum1nation 30
+```
+
+Now we can see in the user interface that an election is about to start, and members can also start to sign up
+
+Clicking "election" tab shows this
+
+<img width="1098" alt="image" src="https://github.com/hypha-dao/hypha-smart-contracts/assets/65412/a6910f46-93e3-4433-abf1-7ea5931b6185">
+
+
 ## Add delegate badges
 
 All members who want to participate in the UpVote election must apply for delegate badges. 
@@ -48,6 +64,18 @@ EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js  delegate_badge upvotetest2 5
 ```
 
 _Note: According to upvote election rules delegate badges can only be applied for in the 24 hours before an upvote election_
+
+## Set random seed (BTC block header)
+
+```
+EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js  seed <daoId>
+```
+
+Example:
+```
+EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js  seed 1650
+```
+
 
 
 ## Start the election
