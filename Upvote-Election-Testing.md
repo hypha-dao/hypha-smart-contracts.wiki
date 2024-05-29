@@ -19,9 +19,16 @@ Available networks are:
 - telosMainnet
 - telosTestnet
 
+```
 EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js create_dao upvotetest2 "Upvote Test 2" illum1nation
+```
 
 => execute the ESR or sign the QR code
 
 ## Add members
+
+This onboards 50 specific accounts - use your own accounts here (modify the script)
+
+```
 EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js onboard_accounts illum1nation upvotetest2
+```
