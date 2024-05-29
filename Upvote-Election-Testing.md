@@ -81,4 +81,5 @@ EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js  seed 1650
 ## Start the election
 Or wait for it to start based on time
 
-## 
+## Vote
+EOSIO_NETWORK=eosMainnet ./scripts/upvotescript.js vote upvotetest2
