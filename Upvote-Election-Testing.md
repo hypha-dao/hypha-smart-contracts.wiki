@@ -93,3 +93,4 @@ This votes with all 50 bots
 To build out and use these scripts in production or for more formalized testing, the code should be changed to always produce ESR codes to sign - this way private keys don't need to go into the .env file. 
 Also, many of these commands have many actions in sequence - these should be batched, maybe 10 at a time, and signed by ESR or QR code
 
+As it is, many of the commands have to be manually re-run because the endpoints on EOS throttle requests or time out for other reasons. So it usually is the case that the commands for 50 actions can't be successfully run at one time. 
